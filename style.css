@@ -1,0 +1,652 @@
+/* ==========================================================
+   Body Scent — Premium Minimal Theme
+   โทน: ขาว-ครีม-เบจเข้ม / accent: บรอนซ์ทองอ่อน
+   Fonts: Cormorant Garamond (Latin) + Noto Serif Thai (ไทย) + Noto Sans Thai (UI)
+   ========================================================== */
+
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Noto+Sans+Thai:wght@300;400;500&family=Noto+Serif+Thai:wght@300;400;500&display=swap");
+
+/* ---------- Design tokens ---------- */
+:root {
+  /* Base */
+  --ivory: #fcfaf6;
+  --cream: #f4eee3;
+  --sand: #e4d8c4;
+  --taupe: #8a7b68;
+  --ink: #2e2822;
+  --ink-soft: #5b5147;
+
+  /* Accent (bronze / soft gold) */
+  --bronze: #a98a58;
+  --bronze-deep: #856a40;
+
+  /* Mood dots — ใช้แตะเบาๆ เท่านั้น */
+  --mood-fresh: #2f5a45;
+  --mood-sweet: #7d5f99;
+  --mood-confident: #3d4f60;
+  --mood-romance: #c46e68;
+
+  /* Lines */
+  --line: rgba(46, 40, 34, 0.22);
+  --line-soft: rgba(46, 40, 34, 0.1);
+
+  /* Type */
+  --font-serif: "Cormorant Garamond", "Noto Serif Thai", Georgia, serif;
+  --font-serif-th: "Noto Serif Thai", "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Noto Sans Thai", "Helvetica Neue", Arial, sans-serif;
+
+  /* Spacing scale */
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 2.5rem;
+  --space-5: 4rem;
+  --space-6: 6rem;
+  --space-7: 9rem;
+
+  --container: 1120px;
+  --radius: 2px;
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+/* Mood scope: ใส่ data-mood="fresh|sweet|confident|romance" บน element ใดก็ได้ */
+[data-mood="fresh"]     { --mood: var(--mood-fresh); }
+[data-mood="sweet"]     { --mood: var(--mood-sweet); }
+[data-mood="confident"] { --mood: var(--mood-confident); }
+[data-mood="romance"]   { --mood: var(--mood-romance); }
+
+/* ---------- Reset & base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--ivory);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-weight: 300;
+  font-size: 1rem;
+  line-height: 1.9;
+  letter-spacing: 0.01em;
+  -webkit-font-smoothing: antialiased;
+}
+
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-decoration: none; }
+ul { list-style: none; margin: 0; padding: 0; }
+
+:focus-visible {
+  outline: 1px solid var(--bronze-deep);
+  outline-offset: 4px;
+}
+
+::selection { background: var(--sand); color: var(--ink); }
+
+/* ---------- Typography ---------- */
+h1, h2, h3, h4 {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-weight: 400;
+  line-height: 1.35;
+  letter-spacing: 0.02em;
+  color: var(--ink);
+}
+
+h1 { font-size: clamp(2.5rem, 6vw, 4.5rem); line-height: 1.2; }
+h2 { font-size: clamp(1.9rem, 3.6vw, 2.75rem); }
+h3 { font-size: 1.4rem; }
+h4 { font-size: 1.1rem; }
+
+p { margin: 0 0 var(--space-2); color: var(--ink-soft); }
+
+.lead {
+  font-family: var(--font-serif-th);
+  font-size: 1.15rem;
+  line-height: 2;
+  max-width: 34rem;
+}
+
+.small { font-size: 0.875rem; color: var(--taupe); }
+
+/* ---------- Layout ---------- */
+.container {
+  width: min(100% - 3rem, var(--container));
+  margin-inline: auto;
+}
+
+.section { padding-block: var(--space-6); }
+.section--cream { background: var(--cream); }
+.section--sand  { background: var(--sand); }
+
+.section-head {
+  max-width: 36rem;
+  margin: 0 auto var(--space-5);
+  text-align: center;
+}
+
+/* เส้นทองบางๆ ใต้หัวข้อ */
+.rule {
+  display: block;
+  width: 3rem;
+  height: 1px;
+  margin: var(--space-3) auto 0;
+  background: var(--bronze);
+  border: 0;
+}
+.rule--left { margin-left: 0; }
+
+.divider {
+  border: 0;
+  border-top: 1px solid var(--line-soft);
+  margin: var(--space-5) 0;
+}
+
+.grid { display: grid; gap: var(--space-4); }
+.grid--2 { grid-template-columns: repeat(2, 1fr); }
+.grid--3 { grid-template-columns: repeat(3, 1fr); }
+.grid--4 { grid-template-columns: repeat(4, 1fr); }
+
+.split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-5);
+  align-items: center;
+}
+
+.text-center { text-align: center; }
+
+/* ---------- Header / Nav ---------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(252, 250, 246, 0.92);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.site-header .container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 4.5rem;
+}
+
+.brand {
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+}
+
+.nav { display: flex; gap: var(--space-4); }
+
+.nav a {
+  position: relative;
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+  padding-block: var(--space-1);
+  transition: color 0.3s var(--ease);
+}
+
+.nav a::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 1px;
+  background: var(--bronze);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.35s var(--ease);
+}
+
+.nav a:hover { color: var(--ink); }
+.nav a:hover::after { transform: scaleX(1); }
+
+/* ---------- Hero ---------- */
+.hero {
+  padding-block: var(--space-7) var(--space-6);
+  background: linear-gradient(180deg, var(--cream) 0%, var(--ivory) 100%);
+}
+
+.hero .container { max-width: 52rem; text-align: center; }
+.hero h1 { margin-bottom: var(--space-3); }
+.hero .lead { margin: var(--space-3) auto var(--space-4); }
+
+/* ---------- Buttons: เส้นบาง ไม่ฉูดฉาด ---------- */
+.btn {
+  display: inline-block;
+  padding: 0.95rem 2.5rem;
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  color: var(--ink);
+  background: transparent;
+  border: 1px solid var(--ink);
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: background 0.35s var(--ease), color 0.35s var(--ease),
+              border-color 0.35s var(--ease);
+}
+
+.btn:hover {
+  background: var(--ink);
+  color: var(--ivory);
+}
+
+.btn--accent { border-color: var(--bronze-deep); color: var(--bronze-deep); }
+.btn--accent:hover { background: var(--bronze-deep); border-color: var(--bronze-deep); color: var(--ivory); }
+
+.btn--solid { background: var(--ink); color: var(--ivory); }
+.btn--solid:hover { background: var(--bronze-deep); border-color: var(--bronze-deep); }
+
+.btn--block { display: block; width: 100%; text-align: center; }
+
+.link {
+  color: var(--bronze-deep);
+  border-bottom: 1px solid var(--bronze);
+  padding-bottom: 2px;
+  transition: color 0.3s var(--ease);
+}
+.link:hover { color: var(--ink); }
+
+/* ---------- Mood marker: จุดเล็กๆ + ชื่อ mood ---------- */
+.mood {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+}
+
+.mood::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--mood, var(--bronze));
+}
+
+/* เส้นใต้หัวข้อสี mood (สั้นๆ) */
+.mood-underline {
+  display: block;
+  width: 2rem;
+  height: 2px;
+  margin-top: var(--space-2);
+  background: var(--mood, var(--bronze));
+}
+
+/* ---------- Product filter ---------- */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-5);
+}
+
+.filter-btn {
+  padding: 0.55rem 1.5rem;
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: border-color 0.3s var(--ease), color 0.3s var(--ease);
+}
+
+.filter-btn:hover { border-color: var(--ink); color: var(--ink); }
+
+.filter-btn.is-active {
+  color: var(--ink);
+  border-color: var(--bronze-deep);
+  box-shadow: inset 0 -1px 0 var(--bronze);
+}
+
+/* ---------- Product card: พื้นขาว ขอบบาง ไม่ทาสีเต็มการ์ด ---------- */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: var(--space-4);
+}
+
+.product-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--ivory);
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius);
+  transition: border-color 0.35s var(--ease);
+}
+
+.product-card:hover { border-color: var(--bronze); }
+
+.product-card__media {
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: var(--cream);
+}
+
+.product-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.product-card__body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: var(--space-3);
+}
+
+.product-card__title {
+  margin: var(--space-1) 0;
+  font-family: var(--font-serif-th);
+  font-size: 1.1rem;
+  line-height: 1.6;
+}
+
+.product-card__desc {
+  flex: 1;
+  margin-bottom: var(--space-3);
+  font-size: 0.9rem;
+  line-height: 1.8;
+  color: var(--taupe);
+}
+
+.product-card__foot {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--line-soft);
+}
+
+.price {
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  font-weight: 500;
+  color: var(--bronze-deep);
+}
+
+.price small {
+  margin-left: 0.25rem;
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  color: var(--taupe);
+}
+
+.product-card.is-hidden { display: none; }
+
+/* ---------- Feature / mood blocks (ไม่ทาสีพื้น) ---------- */
+.feature {
+  padding: var(--space-4) var(--space-3);
+  text-align: center;
+  border-top: 1px solid var(--line);
+}
+
+.feature h3 { margin: var(--space-2) 0; }
+.feature p { font-size: 0.95rem; }
+
+.icon-dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--mood, var(--bronze));
+}
+
+/* ---------- Forms ---------- */
+.field { margin-bottom: var(--space-3); }
+
+.field label {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+}
+
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  padding: 0.8rem 0;
+  font: inherit;
+  color: var(--ink);
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  transition: border-color 0.3s var(--ease);
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  outline: none;
+  border-bottom-color: var(--bronze-deep);
+}
+
+/* ---------- Footer ---------- */
+.site-footer {
+  padding-block: var(--space-5);
+  background: var(--cream);
+  border-top: 1px solid var(--line-soft);
+  text-align: center;
+}
+
+.site-footer .brand { display: block; margin-bottom: var(--space-2); }
+.site-footer p { font-size: 0.85rem; color: var(--taupe); margin: 0; }
+
+/* ---------- Single, quiet page-load reveal ---------- */
+@keyframes settle {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: none; }
+}
+
+.hero .container > * { animation: settle 0.9s var(--ease) both; }
+.hero .container > *:nth-child(2) { animation-delay: 0.12s; }
+.hero .container > *:nth-child(3) { animation-delay: 0.24s; }
+.hero .container > *:nth-child(4) { animation-delay: 0.36s; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 960px) {
+  .grid--4 { grid-template-columns: repeat(2, 1fr); }
+  .grid--3 { grid-template-columns: repeat(2, 1fr); }
+  .split { gap: var(--space-4); }
+}
+
+@media (max-width: 720px) {
+  :root {
+    --space-5: 3rem;
+    --space-6: 4.5rem;
+    --space-7: 6rem;
+  }
+
+  body { font-size: 0.95rem; }
+
+  .container { width: min(100% - 2.5rem, var(--container)); }
+
+  .grid--2,
+  .grid--3,
+  .grid--4,
+  .split { grid-template-columns: 1fr; }
+
+  .site-header .container { min-height: 4rem; }
+  .nav { gap: var(--space-3); }
+  .nav a { font-size: 0.82rem; }
+
+  .product-grid { grid-template-columns: repeat(2, 1fr); gap: var(--space-2); }
+  .product-card__body { padding: var(--space-2); }
+  .product-card__title { font-size: 0.95rem; }
+  .product-card__desc { display: none; }
+  .product-card__foot { flex-direction: column; gap: 0.25rem; }
+
+  .btn { padding: 0.9rem 2rem; }
+}
+
+@media (max-width: 420px) {
+  .nav { display: none; } /* เตรียมไว้ให้ใส่เมนูมือถือภายหลัง */
+}
+
+/* ==========================================================
+   Page additions: index.html / product.html
+   ========================================================== */
+
+.nav a[aria-current="page"] { color: var(--ink); }
+.nav a[aria-current="page"]::after { transform: scaleX(1); }
+
+/* Hero เต็มจอแรก (หักความสูง header 4.5rem) */
+.hero--full {
+  display: flex;
+  align-items: center;
+  min-height: calc(100vh - 4.5rem);
+  min-height: calc(100svh - 4.5rem);
+  padding-block: var(--space-6);
+}
+
+.hero--full .container { max-width: 50rem; }
+
+.hero--full h1 {
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  line-height: 1.6; /* เผื่อสระและวรรณยุกต์ภาษาไทย */
+}
+
+.hero--full .lead { font-size: 1.1rem; }
+
+/* หัวข้อหน้าภายใน */
+.page-title {
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 1.6;
+}
+
+/* การ์ด mood: พื้นขาว เส้นบาง สีแตะแค่เส้นใต้หัวข้อ */
+.mood-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: var(--space-4) var(--space-3);
+  background: var(--ivory);
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius);
+  transition: border-color 0.35s var(--ease);
+}
+
+.mood-card:hover { border-color: var(--bronze); }
+
+.mood-card h3 { font-size: 1.75rem; line-height: 1.4; }
+
+.mood-card__th {
+  display: block;
+  margin-top: 0.15rem;
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  font-weight: 300;
+  letter-spacing: 0.02em;
+  color: var(--taupe);
+}
+
+.mood-card p {
+  flex: 1;
+  margin: var(--space-3) 0;
+  font-size: 0.92rem;
+  line-height: 1.9;
+  color: var(--ink-soft);
+}
+
+.mood-card__cta {
+  align-self: flex-start;
+  padding-bottom: 2px;
+  font-size: 0.85rem;
+  color: var(--bronze-deep);
+  border-bottom: 1px solid var(--bronze);
+}
+
+@media (max-width: 720px) {
+  .hero--full {
+    min-height: calc(100vh - 4rem);
+    min-height: calc(100svh - 4rem);
+  }
+}
+
+/* ==========================================================
+   Page additions: order.html / thankyou.html / admin.html
+   ========================================================== */
+
+.container--narrow { width: min(100% - 3rem, 38rem); margin-inline: auto; }
+
+/* ฟอร์มสั่งซื้อ */
+.order-form {
+  padding: var(--space-4);
+  background: var(--ivory);
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius);
+}
+
+.field textarea { resize: vertical; min-height: 3.5rem; line-height: 1.8; }
+.field input::placeholder,
+.field textarea::placeholder { color: var(--taupe); opacity: 0.7; }
+
+.btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.btn:disabled:hover { background: var(--ink); color: var(--ivory); }
+
+.form-foot { margin-top: var(--space-3); text-align: center; }
+
+/* ตารางหน้า admin */
+.table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius);
+  background: var(--ivory);
+}
+
+.data-table {
+  width: 100%;
+  min-width: 56rem;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  line-height: 1.7;
+}
+
+.data-table th,
+.data-table td {
+  padding: 1rem 1.25rem;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.data-table thead th {
+  font-weight: 400;
+  color: var(--ink);
+  background: var(--cream);
+  border-bottom: 1px solid var(--bronze);
+  white-space: nowrap;
+}
+
+.data-table tbody td { color: var(--ink-soft); }
+.data-table tbody tr:last-child td { border-bottom: 0; }
+.data-table td:nth-child(1) { white-space: nowrap; }
+.data-table td:nth-child(5) { text-align: right; white-space: nowrap; }
+.data-table th:nth-child(5) { text-align: right; }
+
+@media (max-width: 720px) {
+  .container--narrow { width: min(100% - 2.5rem, 38rem); }
+  .order-form { padding: var(--space-3) var(--space-2); }
+}
