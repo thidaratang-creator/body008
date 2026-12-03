@@ -6,7 +6,7 @@
     "type": "spray",
     "size": "30ml",
     "price": 89,
-    "image": "images/fresh.jpg",
+    "image": "images/fresh.png",
     "description": "กลิ่นสดชื่นสะอาดตา ขนาดพกพา ฉีดเติมได้ตลอดวัน"
   },
   {
@@ -16,7 +16,7 @@
     "type": "spray",
     "size": "100ml",
     "price": 199,
-    "image": "images/fresh.jpg",
+    "image": "images/fresh.png",
     "description": "กลิ่นสดชื่นสะอาดตา ขนาดใหญ่ คุ้มค่าสำหรับใช้ทุกวัน"
   },
   {
@@ -26,7 +26,7 @@
     "type": "spray",
     "size": "30ml",
     "price": 89,
-    "image": "images/sweet.jpg",
+    "image": "images/sweet.png",
     "description": "กลิ่นหวานอ่อนนุ่ม อบอุ่นอย่างพอดี ขนาดพกพา"
   },
   {
@@ -36,7 +36,7 @@
     "type": "spray",
     "size": "100ml",
     "price": 199,
-    "image": "images/sweet.jpg",
+    "image": "images/sweet.png",
     "description": "กลิ่นหวานอ่อนนุ่ม อบอุ่นอย่างพอดี ขนาดใหญ่"
   },
   {
@@ -46,7 +46,7 @@
     "type": "spray",
     "size": "30ml",
     "price": 89,
-    "image": "images/confident.jpg",
+    "image": "images/confident.png",
     "description": "กลิ่นมั่นคง ดูน่าเชื่อถือ เหมาะกับวันที่ต้องเปล่งประกาย ขนาดพกพา"
   },
   {
@@ -56,7 +56,7 @@
     "type": "spray",
     "size": "100ml",
     "price": 199,
-    "image": "images/confident.jpg",
+    "image": "images/confident.png",
     "description": "กลิ่นมั่นคง ดูน่าเชื่อถือ เหมาะกับวันที่ต้องเปล่งประกาย ขนาดใหญ่"
   },
   {
@@ -66,7 +66,7 @@
     "type": "spray",
     "size": "30ml",
     "price": 89,
-    "image": "images/romance.jpg",
+    "image": "images/romance.png",
     "description": "กลิ่นอ่อนละมุน ชวนให้เข้าใกล้ เหมาะกับค่ำคืนพิเศษ ขนาดพกพา"
   },
   {
@@ -76,7 +76,7 @@
     "type": "spray",
     "size": "100ml",
     "price": 199,
-    "image": "images/romance.jpg",
+    "image": "images/romance.png",
     "description": "กลิ่นอ่อนละมุน ชวนให้เข้าใกล้ เหมาะกับค่ำคืนพิเศษ ขนาดใหญ่"
   },
   {
@@ -86,7 +86,7 @@
     "type": "rollon",
     "size": null,
     "price": 149,
-    "image": "images/fresh.jpg",
+    "image": "images/fresh.png",
     "description": "โรลออนกลิ่นสดชื่นสะอาดตา ใช้ง่าย พกพาสะดวก"
   },
   {
